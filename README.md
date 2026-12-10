@@ -10,7 +10,7 @@ PassGuard is a small Java 21+ desktop utility by Алдаонгаров Айба
 
 ## Run
 
-In VS Code, open this folder, then choose **Terminal → New Terminal**. On Windows, run:
+In VS Code, open this folder, then choose **Terminal → New Terminal**. On Windows,
 
 ```bat
 run.bat
