@@ -1,0 +1,18 @@
+@startuml
+start
+:Show menu;
+:Read choice;
+if (choice is check?) then (yes)
+ :Read password;
+ if (empty or too long?) then (yes)
+  :Show validation message;
+ else (no)
+  :Analyze classes and patterns;
+  :Calculate entropy and rating;
+  :Show report and recommendations;
+ endif
+else (no)
+ :Show criteria, project info, error, or exit;
+endif
+stop
+@enduml

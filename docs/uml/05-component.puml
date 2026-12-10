@@ -1,0 +1,19 @@
+@startuml
+component "Swing Desktop UI" as UI
+component "CLI Console UI" as CLI
+component "Analysis Service" as Analyzer
+component "Regex Validator" as Validator
+component "Entropy Calculator" as Entropy
+component "Strength Evaluator" as Evaluator
+component "Recommendation Service" as Advice
+component "Common Password Repository" as Repo
+database "Classpath text resource" as Resource
+UI --> Analyzer
+CLI --> Analyzer
+Analyzer --> Validator
+Analyzer --> Entropy
+Analyzer --> Evaluator
+Analyzer --> Advice
+Analyzer --> Repo
+Repo --> Resource
+@enduml

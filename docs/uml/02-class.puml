@@ -1,0 +1,33 @@
+@startuml
+class Main
+class ConsoleMenu
+class PasswordGuardFrame
+class PasswordInputPanel
+class PasswordResultPanel
+class PasswordCriteriaPanel
+class RoundedPanel
+class RoundedButton
+class PasswordAnalyzer
+class PasswordValidator
+class EntropyCalculator
+class PasswordStrengthEvaluator
+class RecommendationService
+class CommonPasswordRepository
+record PasswordAnalysisResult
+enum PasswordStrength
+Main --> ConsoleMenu
+Main --> PasswordGuardFrame
+PasswordGuardFrame --> PasswordInputPanel
+PasswordGuardFrame --> PasswordResultPanel
+PasswordResultPanel --> PasswordCriteriaPanel
+PasswordInputPanel --|> RoundedPanel
+PasswordResultPanel --|> RoundedPanel
+ConsoleMenu --> PasswordAnalyzer
+PasswordAnalyzer --> PasswordValidator
+PasswordAnalyzer --> EntropyCalculator
+PasswordAnalyzer --> PasswordStrengthEvaluator
+PasswordAnalyzer --> RecommendationService
+PasswordAnalyzer --> CommonPasswordRepository
+PasswordAnalyzer --> PasswordAnalysisResult
+PasswordAnalysisResult --> PasswordStrength
+@enduml

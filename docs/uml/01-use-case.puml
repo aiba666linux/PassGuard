@@ -1,0 +1,9 @@
+@startuml
+left to right direction
+actor User
+rectangle PassGuard { usecase "Check password" as Check; usecase "View criteria" as Criteria; usecase "View project info" as Info; usecase "Exit" as Exit }
+User --> Check
+User --> Criteria
+User --> Info
+User --> Exit
+@enduml

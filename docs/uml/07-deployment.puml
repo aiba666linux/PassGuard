@@ -1,0 +1,14 @@
+@startuml
+node "User computer" {
+ artifact "JDK 21+ / JVM"
+ node "PassGuard process" {
+  artifact "PassGuard JAR"
+  artifact "common-passwords.txt"
+ }
+ node "Desktop window"
+ node "Terminal / IDE console (optional --cli)"
+}
+"Terminal / IDE console (optional --cli)" --> "PassGuard process" : stdin / stdout
+"Desktop window" --> "PassGuard process" : Swing UI
+"PassGuard process" --> "JDK 21+ / JVM" : runs on
+@enduml

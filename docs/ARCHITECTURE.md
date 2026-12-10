@@ -1,0 +1,5 @@
+# Architecture
+
+`Main` opens `PasswordGuardFrame` on Swing's Event Dispatch Thread by default; `--cli` selects the retained `ConsoleMenu`. The frame delegates input and result rendering to `PasswordInputPanel`, `PasswordResultPanel`, and `PasswordCriteriaPanel`. Analysis runs in a `SwingWorker` and calls the existing `PasswordAnalyzer`. The analyzer composes `PasswordValidator`, `EntropyCalculator`, `PasswordStrengthEvaluator`, `RecommendationService`, and `CommonPasswordRepository`, then returns immutable `PasswordAnalysisResult`. The repository loads the bundled classpath text resource at startup; a missing stream creates an empty set. No persistence or network components exist.
+
+Regex patterns are centralized in `PasswordPatterns`. The evaluator applies hard weakness flags before its entropy and length thresholds. The Swing UI clears its password field when an analysis finishes and clears the mutable input array after creating the short-lived string required by the analyzer API. Input is capped at 1024 Unicode code points.

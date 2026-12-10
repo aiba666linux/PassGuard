@@ -1,0 +1,20 @@
+@startuml
+actor User
+participant PasswordGuardFrame
+participant PasswordInputPanel
+participant PasswordAnalyzer
+participant CommonPasswordRepository
+participant EntropyCalculator
+participant PasswordStrengthEvaluator
+participant RecommendationService
+User -> PasswordInputPanel: enter password / submit
+PasswordInputPanel -> PasswordGuardFrame: analyze request
+PasswordGuardFrame -> PasswordAnalyzer: analyze(password) via SwingWorker
+PasswordAnalyzer -> CommonPasswordRepository: isCommon(password)
+PasswordAnalyzer -> EntropyCalculator: calculate(password)
+PasswordAnalyzer -> PasswordStrengthEvaluator: evaluate(flags, entropy, length)
+PasswordAnalyzer -> RecommendationService: recommendations(flags)
+PasswordAnalyzer --> PasswordGuardFrame: PasswordAnalysisResult
+PasswordGuardFrame -> PasswordInputPanel: clear input
+PasswordGuardFrame --> User: report and recommendations
+@enduml

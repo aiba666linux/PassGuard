@@ -1,0 +1,11 @@
+@startuml
+package kz.passguard {
+ class Main
+ package ui { class ConsoleMenu; class PasswordGuardFrame; class PasswordInputPanel; class PasswordResultPanel; class PasswordCriteriaPanel; class RoundedPanel; class RoundedButton }
+ package service { class PasswordAnalyzer; class EntropyCalculator; class PasswordStrengthEvaluator; class RecommendationService }
+ package validator { class PasswordValidator; class PasswordPatterns }
+ package repository { class CommonPasswordRepository }
+ package model { class PasswordAnalysisResult; enum PasswordStrength }
+ package util { class InputValidator }
+}
+@enduml
